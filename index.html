@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0b3f">
+<title>Member Registration - Full Gospel Church Narok Total</title>
+<link rel="icon" type="image/png" id="favicon">
+<style>
+  :root {
+    --ink: #1a1c2e;
+    --muted: #5b5f78;
+    --line: #c9cce0;
+    --brand: #2f27c9;
+    --brand-dark: #14104f;
+    --brand-soft: #eceefd;
+    --page: #f3f4fb;
+    --danger: #b3261e;
+    --ok: #1b7a43;
+    --focus: #2f27c9;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+  /* ---------- header */
+  .band {
+    background: linear-gradient(120deg, #000 0%, #0d0b3f 55%, #2f27c9 130%);
+    color: #fff;
+    padding: 22px 0 26px;
+    border-bottom: 4px solid #d9b44a;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .logo {
+    width: 96px; height: 96px; flex: none; border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 6px 18px rgba(0,0,0,.45);
+    background: #000; object-fit: cover;
+  }
+  .band h1 { margin: 0; font-size: 1.45rem; letter-spacing: .04em; line-height: 1.2; font-weight: 800; }
+  .band .sub { margin: 4px 0 0; font-size: .95rem; opacity: .9; }
+  .band .tag {
+    display: inline-block; margin-top: 8px; padding: 2px 12px; font-size: .78rem;
+    letter-spacing: .12em; text-transform: uppercase; border-radius: 999px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+  }
+  @media (max-width: 520px) {
+    .logo { width: 72px; height: 72px; }
+    .band h1 { font-size: 1.1rem; }
+  }
+
+  main { padding-top: 22px; padding-bottom: 56px; }
+  .intro {
+    margin: 0 0 18px; padding: 12px 14px; background: var(--brand-soft);
+    border-left: 4px solid var(--brand); border-radius: 6px; color: var(--ink);
+  }
+
+  /* ---------- sections as cards */
+  section {
+    margin: 0 0 20px; padding: 18px 18px 8px; background: #fff;
+    border: 1px solid #e1e3f2; border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(20,16,79,.05), 0 6px 18px rgba(20,16,79,.05);
+  }
+  h2 {
+    margin: -18px -18px 16px; padding: 11px 18px; font-size: .95rem; letter-spacing: .06em;
+    text-transform: uppercase; color: #fff; border-radius: 12px 12px 0 0;
+    background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+  }
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 14px; }
+  @media (min-width: 640px) {
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 0; padding: 0; margin: 0; }
+  label, legend { font-weight: 600; font-size: .9rem; padding: 0; color: #2a2d47; }
+  .hint { font-size: .8rem; color: var(--muted); }
+  input[type=text], input[type=tel], input[type=email], input[type=date], select {
+    width: 100%; min-height: 46px; padding: 9px 12px; font: inherit; color: var(--ink);
+    background: #fbfbfe; border: 1.5px solid var(--line); border-radius: 8px;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input:hover, select:hover { border-color: #9a9fd0; }
+  input:focus, select:focus { outline: none; border-color: var(--focus); background: #fff; box-shadow: 0 0 0 4px rgba(47,39,201,.15); }
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 12px; padding-top: 4px; }
+  .opts label {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: .98rem;
+    min-height: 40px; padding: 4px 14px 4px 10px; border: 1.5px solid var(--line);
+    border-radius: 999px; background: #fbfbfe; cursor: pointer; transition: all .15s;
+  }
+  .opts label:hover { border-color: var(--brand); }
+  .opts label:has(input:checked) { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-dark); }
+  .opts input, .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
+  .check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; font-size: .98rem; margin-bottom: 12px; }
+  .check input { margin-top: 2px; flex: none; }
+
+  .msg { font-size: .83rem; color: var(--danger); min-height: 0; }
+  .invalid input, .invalid select { border-color: var(--danger); background: #fff8f7; }
+  .invalid > label, .invalid > legend { color: var(--danger); }
+  .alert { border: 1px solid var(--danger); background: #fdf1f0; color: #6e1a15; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+  .alert ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .ms { border: 1.5px solid #dfe1f3; border-radius: 10px; padding: 10px 14px 14px; margin: 0 0 12px; background: #fafaff; }
+  .ms legend { padding: 0 8px; color: var(--brand-dark); }
+  .ms .more { margin-top: 12px; }
+  .child { display: grid; gap: 10px; grid-template-columns: 1fr; border: 1.5px dashed #b9bde6; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fafaff; }
+  @media (min-width: 640px) { .child { grid-template-columns: 2fr 1.4fr 1fr auto; align-items: start; } }
+
+  button { font: inherit; cursor: pointer; }
+  .btn {
+    min-height: 46px; padding: 0 20px; border-radius: 8px; border: 1.5px solid var(--brand);
+    background: #fff; color: var(--brand); font-weight: 700; transition: all .15s;
+  }
+  .btn:hover { background: var(--brand-soft); }
+  .btn.primary { background: linear-gradient(90deg, var(--brand-dark), var(--brand)); color: #fff; border-color: transparent; padding: 0 28px; box-shadow: 0 4px 12px rgba(47,39,201,.3); }
+  .btn.primary:hover { filter: brightness(1.12); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.small { min-height: 42px; padding: 0 14px; }
+  .submit { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 4px 0 12px; }
+  .note { font-size: .86rem; color: var(--muted); }
+
+  .done { border: 2px solid var(--brand); background: #fff; padding: 26px 20px; border-radius: 12px; text-align: center; box-shadow: 0 8px 24px rgba(47,39,201,.12); }
+  .done .logo { margin: 0 auto 10px; display: block; }
+  .done h2 { background: none; color: var(--ok); margin: 0 0 6px; padding: 0; text-transform: none; font-size: 1.4rem; letter-spacing: 0; }
+  .ref { display: inline-block; margin: 8px 0 14px; padding: 10px 18px; background: var(--brand-soft); border: 1.5px solid var(--brand); border-radius: 8px; font: 700 1.4rem ui-monospace, Consolas, monospace; letter-spacing: .06em; color: var(--brand-dark); }
+  .foot { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 8px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  [hidden] { display: none !important; }
+</style>
+<script>
+(function(){var L="data:image/png;base64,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";document.getElementById("favicon").href=L;document.addEventListener("DOMContentLoaded",function(){[].forEach.call(document.querySelectorAll("img.logo"),function(i){i.src=L;});});})();
+</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap brand">
+    <img class="logo" alt="Full Gospel Churches of Kenya, Narok-Total L.C.A logo" width="96" height="96">
+    <div>
+      <h1>FULL GOSPEL CHURCH NAROK TOTAL</h1>
+      <p class="sub">Full Gospel Churches of Kenya &middot; Narok-Total L.C.A</p>
+      <span class="tag">Member registration</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro" id="intro">Fill in this form to register as a member. Your details go to the district elder for approval, then a pastor admits you. Fields marked * are required.</p>
+  <div id="formError" class="alert" role="alert" hidden></div>
+
+  <form id="regForm" novalidate>
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <section>
+      <h2>A. Personal details</h2>
+      <div class="grid g3">
+        <div class="field"><label for="firstName">First name *</label><input id="firstName" type="text" data-path="firstName" autocomplete="given-name"><span class="msg"></span></div>
+        <div class="field"><label for="middleName">Middle name</label><input id="middleName" type="text" data-path="middleName" autocomplete="additional-name"><span class="msg"></span></div>
+        <div class="field"><label for="lastName">Last name *</label><input id="lastName" type="text" data-path="lastName" autocomplete="family-name"><span class="msg"></span></div>
+      </div>
+      <div class="grid g3">
+        <fieldset class="field" data-path="gender">
+          <legend>Gender *</legend>
+          <div class="opts">
+            <label><input type="radio" name="gender" value="FEMALE"> Female</label>
+            <label><input type="radio" name="gender" value="MALE"> Male</label>
+          </div>
+          <span class="msg"></span>
+        </fieldset>
+        <div class="field"><label for="dateOfBirth">Date of birth</label><input id="dateOfBirth" type="date" data-path="dateOfBirth" autocomplete="bday"><span class="msg"></span></div>
+        <div class="field"><label for="maritalStatus">Marital status</label>
+          <select id="maritalStatus" data-path="maritalStatus">
+            <option value="">Choose</option>
+            <option value="SINGLE">Single</option><option value="MARRIED">Married</option>
+            <option value="DIVORCED">Divorced</option><option value="WIDOWED">Widowed</option>
+            <option value="SEPARATED">Separated</option>
+          </select><span class="msg"></span></div>
+      </div>
+      <div class="grid g2">
+        <div class="field"><label for="nationalId">National ID (optional)</label><input id="nationalId" type="text" inputmode="numeric" data-path="nationalId"><span class="msg"></span></div>
+        <div class="field"><label for="occupation">Occupation</label><input id="occupation" type="text" data-path="occupation"><span class="msg"></span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>B. Contact and district</h2>
+      <div class="grid g2">
+        <div class="field"><label for="phone">Phone *</label><input id="phone" type="tel" inputmode="tel" data-path="phone" autocomplete="tel"><span class="hint">Used for approval SMS. Example: 0712 345 678</span><span class="msg"></span></div>
+        <div class="field"><label for="altPhone">Alternative phone</label><input id="altPhone" type="tel" inputmode="tel" data-path="altPhone"><span class="msg"></span></div>
+      </div>
+      <div class="grid g2">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" data-path="email" autocomplete="email"><span class="msg"></span></div>
+        <div class="field"><label for="address">Home address / estate</label><input id="address" type="text" data-path="address" autocomplete="street-address"><span class="msg"></span></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="district">District *</label><input id="district" type="text" list="districtList" data-path="district"><datalist id="districtList"></datalist><span class="hint">The elder of this district approves the registration.</span><span class="msg"></span></div>
+      </div>
+      <div class="grid g2">
+        <div class="field"><label for="emergencyName">Emergency contact name</label><input id="emergencyName" type="text" data-path="emergencyName"><span class="msg"></span></div>
+        <div class="field"><label for="emergencyPhone">Emergency contact phone</label><input id="emergencyPhone" type="tel" inputmode="tel" data-path="emergencyPhone"><span class="msg"></span></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="referredBy">How did you hear about us?</label><input id="referredBy" type="text" data-path="referredBy"><span class="msg"></span></div>
+      </div>
+      <label class="check"><input type="checkbox" id="smsOptIn" checked> I agree to receive SMS messages from the church.</label>
+    </section>
+
+    <section>
+      <h2>C. Your spiritual journey</h2>
+      <p class="note" style="margin-top:0">Choose Yes or No for each step. If Yes, give the details you remember.</p>
+      <div id="milestones"></div>
+      <div class="grid g2">
+        <div class="field"><label for="previousChurch">Previous church (if transferring)</label><input id="previousChurch" type="text" data-path="previousChurch"><span class="msg"></span></div>
+        <div class="field"><label for="reasonForLeaving">Reason for leaving</label><input id="reasonForLeaving" type="text" data-path="reasonForLeaving"><span class="msg"></span></div>
+      </div>
+      <fieldset class="field" data-path="transferLetter" style="margin-bottom:14px">
+        <legend>Do you have a transfer or recommendation letter?</legend>
+        <div class="opts">
+          <label><input type="radio" name="transferLetter" value="YES"> Yes</label>
+          <label><input type="radio" name="transferLetter" value="NO"> No</label>
+          <label><input type="radio" name="transferLetter" value="NA"> Not applicable</label>
+        </div>
+        <span class="msg"></span>
+      </fieldset>
+    </section>
+
+    <section id="spouseSection" hidden>
+      <h2>D. Spouse and marriage details</h2>
+      <div class="grid g3">
+        <div class="field"><label for="spFirst">Spouse first name</label><input id="spFirst" type="text" data-path="spouse.firstName"><span class="msg"></span></div>
+        <div class="field"><label for="spMiddle">Middle name</label><input id="spMiddle" type="text" data-path="spouse.middleName"><span class="msg"></span></div>
+        <div class="field"><label for="spLast">Last name</label><input id="spLast" type="text" data-path="spouse.lastName"><span class="msg"></span></div>
+      </div>
+      <div class="grid g3">
+        <div class="field"><label for="spPhone">Spouse phone</label><input id="spPhone" type="tel" inputmode="tel" data-path="spouse.phone"><span class="msg"></span></div>
+        <div class="field"><label for="spNationalId">National ID</label><input id="spNationalId" type="text" inputmode="numeric" data-path="spouse.nationalId"><span class="msg"></span></div>
+        <div class="field"><label for="spOccupation">Occupation</label><input id="spOccupation" type="text" data-path="spouse.occupation"><span class="msg"></span></div>
+      </div>
+      <div class="grid g3">
+        <div class="field"><label for="spDob">Spouse date of birth</label><input id="spDob" type="date" data-path="spouse.dateOfBirth"><span class="msg"></span></div>
+        <fieldset class="field" data-path="spouse.churchMember">
+          <legend>Member of this church?</legend>
+          <div class="opts">
+            <label><input type="radio" name="spMember" value="YES"> Yes</label>
+            <label><input type="radio" name="spMember" value="NO"> No</label>
+          </div><span class="msg"></span>
+        </fieldset>
+        <div class="field" id="spMemberNoBox" hidden><label for="spMemberNo">Member number</label><input id="spMemberNo" type="text" data-path="spouse.memberNo"><span class="msg"></span></div>
+      </div>
+
+      <fieldset class="ms">
+        <legend>Spouse's baptism</legend>
+        <fieldset class="field" data-path="spouse.baptized">
+          <legend>Has your spouse been baptized?</legend>
+          <div class="opts">
+            <label><input type="radio" name="spBaptized" value="YES"> Yes</label>
+            <label><input type="radio" name="spBaptized" value="NO"> No</label>
+            <label><input type="radio" name="spBaptized" value="UNSURE"> Not sure</label>
+          </div><span class="msg"></span>
+        </fieldset>
+        <div id="spBaptismMore" class="more" hidden>
+          <div class="grid g2">
+            <div class="field"><label for="spBapDate">Date of baptism</label><input id="spBapDate" type="date" data-path="spouse.baptismDate"><span class="msg"></span></div>
+            <div class="field"><label for="spBapCert">Certificate no.</label><input id="spBapCert" type="text" data-path="spouse.baptismCertificateNo"><span class="msg"></span></div>
+          </div>
+          <div class="grid g2" style="margin-bottom:0">
+            <div class="field"><label for="spBapPlace">Place / church where baptized</label><input id="spBapPlace" type="text" data-path="spouse.baptismPlace"><span class="msg"></span></div>
+            <div class="field"><label for="spBapMinister">Officiating minister / pastor</label><input id="spBapMinister" type="text" data-path="spouse.baptismMinister"><span class="msg"></span></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ms">
+        <legend>Marriage</legend>
+        <div class="grid g2">
+          <div class="field"><label for="marType">Type of marriage</label>
+            <select id="marType" data-path="spouse.marriageType">
+              <option value="">Choose</option>
+              <option value="CHURCH">Church</option><option value="CUSTOMARY">Customary</option>
+              <option value="CIVIL">Civil</option><option value="OTHER">Other</option>
+            </select><span class="msg"></span></div>
+          <div class="field"><label for="marDate">Date of marriage</label><input id="marDate" type="date" data-path="spouse.marriageDate"><span class="msg"></span></div>
+        </div>
+        <div class="grid g2" style="margin-bottom:0">
+          <div class="field"><label for="marPlace">Place of marriage</label><input id="marPlace" type="text" data-path="spouse.marriagePlace"><span class="msg"></span></div>
+          <div class="field"><label for="marCert">Marriage certificate no.</label><input id="marCert" type="text" data-path="spouse.marriageCertificateNo"><span class="msg"></span></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2>E. Children and dependants</h2>
+      <p class="note" style="margin-top:0">They are added to the same household and admitted together with you. Skip this if you have none.</p>
+      <div id="children"></div>
+      <button type="button" class="btn small" id="addChild" style="margin-bottom:12px">+ Add a child</button>
+    </section>
+
+    <section>
+      <h2>F. Declaration</h2>
+      <div class="field" data-path="consent">
+        <label class="check"><input type="checkbox" id="consent"> I confirm that the details above are correct. I agree that Full Gospel Church Narok Total may keep them for membership records and may contact me by phone or SMS. *</label>
+        <span class="msg"></span>
+      </div>
+      <div class="submit">
+        <button type="submit" class="btn primary" id="submitBtn">Submit registration</button>
+        <span class="note" id="busyNote" hidden>Sending, please wait...</span>
+      </div>
+    </section>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <img class="logo" alt="" width="96" height="96">
+    <h2>Registration received</h2>
+    <p>Thank you. Your reference number is:</p>
+    <div class="ref" id="refNo"></div>
+    <p>Write it down or take a screenshot. The district elder will review your registration, then a pastor will admit you as a member. The church office will contact you on the phone number you gave.</p>
+    <button type="button" class="btn" id="again">Register another person</button>
+  </div>
+
+  <p class="foot">Full Gospel Churches of Kenya &middot; Narok-Total L.C.A</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Backend address (Spring Boot service exposed through ngrok).
+  var API_URL = 'https://mobilappsaas.ngrok.dev/api/public/registrations';
+
+  // Optional suggestions for the District box. Members can still type any name.
+  var DISTRICTS = [];
+
+  var MAX_CHILDREN = 15;
+  var PHONE_RE = /^\+?[0-9][0-9 ()\-]{7,19}$/;
+  var MILESTONES = [
+    { type: 'SALVATION', label: 'Salvation (gave your life to Christ)' },
+    { type: 'BAPTISM', label: 'Water baptism' },
+    { type: 'CONFIRMATION', label: 'Confirmation' },
+    { type: 'MEMBERSHIP_CLASS', label: 'Membership class' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var v = $(id).value.trim(); return v === '' ? null : v; }
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  // ---------- build the milestone rows
+  var msHost = $('milestones');
+  MILESTONES.forEach(function (m, i) {
+    var p = 'milestones[' + i + '].';
+    var box = document.createElement('fieldset');
+    box.className = 'ms';
+    box.innerHTML =
+      '<legend>' + m.label + '</legend>' +
+      '<div class="opts">' +
+        '<label><input type="radio" name="ms' + i + '" value="YES"> Yes</label>' +
+        '<label><input type="radio" name="ms' + i + '" value="NO"> No</label>' +
+      '</div>' +
+      '<div class="more" id="ms' + i + 'More" hidden>' +
+        '<div class="grid g2">' +
+          '<div class="field"><label for="ms' + i + 'Date">Date</label><input id="ms' + i + 'Date" type="date" data-path="' + p + 'eventDate"><span class="msg"></span></div>' +
+          '<div class="field"><label for="ms' + i + 'Cert">Certificate no.</label><input id="ms' + i + 'Cert" type="text" data-path="' + p + 'certificateNo"><span class="msg"></span></div>' +
+        '</div>' +
+        '<div class="grid g2" style="margin-bottom:0">' +
+          '<div class="field"><label for="ms' + i + 'Place">Place / church</label><input id="ms' + i + 'Place" type="text" data-path="' + p + 'place"><span class="msg"></span></div>' +
+          '<div class="field"><label for="ms' + i + 'Minister">Officiating minister</label><input id="ms' + i + 'Minister" type="text" data-path="' + p + 'officiant"><span class="msg"></span></div>' +
+        '</div>' +
+      '</div>';
+    msHost.appendChild(box);
+    box.addEventListener('change', function () {
+      $('ms' + i + 'More').hidden = radio('ms' + i) !== 'YES';
+    });
+  });
+
+  // ---------- districts
+  DISTRICTS.forEach(function (d) {
+    var o = document.createElement('option');
+    o.value = d;
+    $('districtList').appendChild(o);
+  });
+
+  // ---------- spouse section follows marital status
+  function syncSpouse() {
+    $('spouseSection').hidden = $('maritalStatus').value !== 'MARRIED';
+    $('spMemberNoBox').hidden = radio('spMember') !== 'YES';
+    $('spBaptismMore').hidden = radio('spBaptized') !== 'YES';
+  }
+  $('maritalStatus').addEventListener('change', syncSpouse);
+  $('spouseSection').addEventListener('change', syncSpouse);
+
+  // ---------- children
+  var childHost = $('children');
+  function addChild() {
+    if (childHost.children.length >= MAX_CHILDREN) { return; }
+    var row = document.createElement('div');
+    row.className = 'child';
+    row.innerHTML =
+      '<div class="field"><label>First name</label><input type="text" data-f="firstName" aria-label="Child first name"><span class="msg"></span></div>' +
+      '<div class="field"><label>Date of birth</label><input type="date" data-f="dateOfBirth" aria-label="Child date of birth"><span class="msg"></span></div>' +
+      '<div class="field"><label>Gender</label><select data-f="gender" aria-label="Child gender"><option value="MALE">Male</option><option value="FEMALE">Female</option></select><span class="msg"></span></div>' +
+      '<div class="field"><label>&nbsp;</label><button type="button" class="btn small" data-remove="1">Remove</button></div>';
+    childHost.appendChild(row);
+  }
+  $('addChild').addEventListener('click', function () {
+    addChild();
+    $('addChild').disabled = childHost.children.length >= MAX_CHILDREN;
+  });
+  childHost.addEventListener('click', function (e) {
+    if (e.target && e.target.getAttribute('data-remove')) {
+      childHost.removeChild(e.target.closest('.child'));
+      $('addChild').disabled = false;
+    }
+  });
+
+  // ---------- build the request body
+  function payload() {
+    var p = {
+      firstName: val('firstName'),
+      middleName: val('middleName'),
+      lastName: val('lastName'),
+      gender: radio('gender'),
+      dateOfBirth: val('dateOfBirth'),
+      maritalStatus: val('maritalStatus'),
+      nationalId: val('nationalId'),
+      occupation: val('occupation'),
+      phone: val('phone'),
+      altPhone: val('altPhone'),
+      email: val('email'),
+      address: val('address'),
+      district: val('district'),
+      emergencyName: val('emergencyName'),
+      emergencyPhone: val('emergencyPhone'),
+      referredBy: val('referredBy'),
+      smsOptIn: $('smsOptIn').checked,
+      previousChurch: val('previousChurch'),
+      reasonForLeaving: val('reasonForLeaving'),
+      transferLetter: radio('transferLetter'),
+      milestones: [],
+      spouse: null,
+      children: [],
+      consent: $('consent').checked,
+      website: val('website') || ''
+    };
+
+    MILESTONES.forEach(function (m, i) {
+      var answer = radio('ms' + i);
+      if (!answer) { return; }
+      var done = answer === 'YES';
+      var idx = p.milestones.length;
+      // keep the error paths in step with the position in the list that is sent
+      ['Date:eventDate', 'Cert:certificateNo', 'Place:place', 'Minister:officiant'].forEach(function (pair) {
+        var bits = pair.split(':');
+        $('ms' + i + bits[0]).setAttribute('data-path', 'milestones[' + idx + '].' + bits[1]);
+      });
+      p.milestones.push({
+        type: m.type,
+        done: done,
+        eventDate: done ? val('ms' + i + 'Date') : null,
+        place: done ? val('ms' + i + 'Place') : null,
+        officiant: done ? val('ms' + i + 'Minister') : null,
+        certificateNo: done ? val('ms' + i + 'Cert') : null
+      });
+    });
+
+    if ($('maritalStatus').value === 'MARRIED') {
+      var baptized = radio('spBaptized');
+      var member = radio('spMember');
+      var sp = {
+        firstName: val('spFirst'), middleName: val('spMiddle'), lastName: val('spLast'),
+        phone: val('spPhone'), nationalId: val('spNationalId'), occupation: val('spOccupation'),
+        dateOfBirth: val('spDob'),
+        churchMember: member === 'YES' ? true : (member === 'NO' ? false : null),
+        memberNo: member === 'YES' ? val('spMemberNo') : null,
+        baptized: baptized,
+        baptismDate: baptized === 'YES' ? val('spBapDate') : null,
+        baptismPlace: baptized === 'YES' ? val('spBapPlace') : null,
+        baptismMinister: baptized === 'YES' ? val('spBapMinister') : null,
+        baptismCertificateNo: baptized === 'YES' ? val('spBapCert') : null,
+        marriageType: val('marType'), marriageDate: val('marDate'),
+        marriagePlace: val('marPlace'), marriageCertificateNo: val('marCert')
+      };
+      var any = Object.keys(sp).some(function (k) { return sp[k] !== null; });
+      p.spouse = any ? sp : null;
+    }
+
+    Array.prototype.forEach.call(childHost.querySelectorAll('.child'), function (row) {
+      var name = row.querySelector('[data-f="firstName"]').value.trim();
+      var dob = row.querySelector('[data-f="dateOfBirth"]').value;
+      if (!name && !dob) { return; }
+      var idx = p.children.length;
+      ['firstName', 'dateOfBirth', 'gender'].forEach(function (f) {
+        row.querySelector('[data-f="' + f + '"]').setAttribute('data-path', 'children[' + idx + '].' + f);
+      });
+      p.children.push({
+        firstName: name || null,
+        dateOfBirth: dob || null,
+        gender: row.querySelector('[data-f="gender"]').value
+      });
+    });
+    return p;
+  }
+
+  // ---------- errors
+  function clearErrors() {
+    Array.prototype.forEach.call(document.querySelectorAll('.invalid'), function (f) { f.classList.remove('invalid'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.msg'), function (m) { m.textContent = ''; });
+    $('formError').hidden = true;
+    $('formError').innerHTML = '';
+  }
+  function setError(path, msg) {
+    var el = document.querySelector('[data-path="' + path + '"]');
+    if (!el) { return false; }
+    var f = el.classList.contains('field') ? el : (el.closest('.field') || el);
+    f.classList.add('invalid');
+    var m = f.querySelector('.msg');
+    if (m) { m.textContent = msg; }
+    return true;
+  }
+  function showTop(message, extras) {
+    var box = $('formError');
+    box.textContent = message;
+    if (extras && extras.length) {
+      var ul = document.createElement('ul');
+      extras.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+    box.hidden = false;
+  }
+  function focusFirstProblem() {
+    var first = document.querySelector('.invalid');
+    if (!first) { $('formError').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var input = first.querySelector('input, select');
+    if (input) { input.focus({ preventScroll: true }); }
+  }
+
+  function validate(p) {
+    var ok = true;
+    function bad(path, msg) { ok = false; setError(path, msg); }
+    if (!p.firstName) { bad('firstName', 'Enter your first name.'); }
+    if (!p.lastName) { bad('lastName', 'Enter your last name.'); }
+    if (!p.gender) { bad('gender', 'Choose female or male.'); }
+    if (p.dateOfBirth && p.dateOfBirth >= today()) { bad('dateOfBirth', 'Date of birth must be in the past.'); }
+    if (!p.phone) { bad('phone', 'Enter your phone number.'); }
+    else if (!PHONE_RE.test(p.phone)) { bad('phone', 'This phone number does not look right.'); }
+    if (p.altPhone && !PHONE_RE.test(p.altPhone)) { bad('altPhone', 'This phone number does not look right.'); }
+    if (p.emergencyPhone && !PHONE_RE.test(p.emergencyPhone)) { bad('emergencyPhone', 'This phone number does not look right.'); }
+    if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) { bad('email', 'Enter a valid email address.'); }
+    if (!p.district) { bad('district', 'Enter your district.'); }
+    if (p.spouse && p.spouse.phone && !PHONE_RE.test(p.spouse.phone)) { bad('spouse.phone', 'This phone number does not look right.'); }
+    p.children.forEach(function (c, i) {
+      if (!c.firstName) { bad('children[' + i + '].firstName', 'Enter the name.'); }
+      if (c.dateOfBirth && c.dateOfBirth >= today()) { bad('children[' + i + '].dateOfBirth', 'Must be in the past.'); }
+    });
+    if (!p.consent) { bad('consent', 'Please tick the declaration to continue.'); }
+    return ok;
+  }
+
+  // ---------- submit
+  function setBusy(on) {
+    $('submitBtn').disabled = on;
+    $('busyNote').hidden = !on;
+  }
+  function showDone(ref) {
+    $('refNo').textContent = ref || '';
+    $('regForm').hidden = true;
+    $('intro').hidden = true;
+    $('formError').hidden = true;
+    $('done').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  $('regForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+    var p = payload();
+    if (!validate(p)) {
+      showTop('Please correct the highlighted fields.');
+      focusFirstProblem();
+      return;
+    }
+    setBusy(true);
+    fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        // skips the ngrok browser warning page, which would otherwise block the request
+        'ngrok-skip-browser-warning': 'true'
+      },
+      body: JSON.stringify(p)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { status: res.status, body: body };
+      });
+    }).then(function (r) {
+      setBusy(false);
+      if (r.status === 201) { showDone(r.body.referenceNo); return; }
+      var message = r.body && r.body.message ? r.body.message : 'Something went wrong. Please try again.';
+      var extras = [];
+      if (r.body && r.body.fields) {
+        Object.keys(r.body.fields).forEach(function (path) {
+          if (!setError(path, r.body.fields[path])) { extras.push(r.body.fields[path]); }
+        });
+      }
+      showTop(message, extras);
+      focusFirstProblem();
+    }).catch(function () {
+      setBusy(false);
+      showTop('Could not reach the server. Check your internet connection and try again. Your details are still on this page.');
+    });
+  });
+
+  $('again').addEventListener('click', function () { window.location.reload(); });
+
+  syncSpouse();
+})();
+</script>
+</body>
+</html>
