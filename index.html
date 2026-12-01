@@ -614,7 +614,7 @@
     }).then(function (r) {
       setBusy(false);
       if (r.status >= 200 && r.status < 300) { showDone(r.body.referenceNo); return; }
-      var message = r.body && r.body.message ? r.body.message : 'Something went wrong. Please try again.';
+      var message = r.body && r.body.message ? r.body.message : 'Something went wrong (code ' + r.status + '). Please try again.';
       var extras = [];
       if (r.body && r.body.fields) {
         Object.keys(r.body.fields).forEach(function (path) {
